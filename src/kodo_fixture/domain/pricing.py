@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 MAX_DISCOUNT_BASIS_POINTS = 2_000
-DEFAULT_LOYALTY_DISCOUNT_BASIS_POINTS = 500
+DEFAULT_LOYALTY_DISCOUNT_BASIS_POINTS = 1_000
 
 
 @dataclass(frozen=True)

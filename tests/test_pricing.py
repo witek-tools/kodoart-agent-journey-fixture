@@ -7,10 +7,10 @@ from kodo_fixture.domain.pricing import calculate_quote, validate_discount_basis
 
 class PricingTests(unittest.TestCase):
     def test_calculates_quote_in_integer_cents(self) -> None:
-        quote = calculate_quote(10_000, 500)
+        quote = calculate_quote(10_000)
 
-        self.assertEqual(quote.discount_cents, 500)
-        self.assertEqual(quote.total_cents, 9_500)
+        self.assertEqual(quote.discount_cents, 1_000)
+        self.assertEqual(quote.total_cents, 9_000)
 
     def test_accepts_governed_discount_ceiling(self) -> None:
         validate_discount_basis_points(2_000)
