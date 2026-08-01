@@ -1,6 +1,7 @@
 export interface QuoteView {
   subtotalCents: number;
   discountBasisPoints: number;
+  discountLabel: string;
   discountCents: number;
   totalCents: number;
 }
@@ -13,6 +14,7 @@ export function renderQuoteSummary(quote: QuoteView): string[] {
   return [
     `Subtotal: ${formatCents(quote.subtotalCents)}`,
     `Discount: -${formatCents(quote.discountCents)}`,
+    `Discount rate: ${quote.discountLabel}`,
     `Total: ${formatCents(quote.totalCents)}`,
   ];
 }

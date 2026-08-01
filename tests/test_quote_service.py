@@ -12,6 +12,7 @@ class QuoteServiceTests(unittest.TestCase):
             {
                 "subtotalCents": 10_000,
                 "discountBasisPoints": 500,
+                "discountLabel": "5.00%",
                 "discountCents": 500,
                 "totalCents": 9_500,
             },

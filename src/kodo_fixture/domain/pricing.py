@@ -29,6 +29,14 @@ def validate_discount_basis_points(discount_basis_points: int) -> None:
         raise ValueError("discount_basis_points must be an integer from 0 through 2000")
 
 
+def format_discount_label(discount_basis_points: int) -> str:
+    """Format validated basis points without floating-point arithmetic."""
+
+    validate_discount_basis_points(discount_basis_points)
+    percentage, hundredths = divmod(discount_basis_points, 100)
+    return f"{percentage}.{hundredths:02d}%"
+
+
 def calculate_quote(
     subtotal_cents: int,
     discount_basis_points: int = DEFAULT_LOYALTY_DISCOUNT_BASIS_POINTS,

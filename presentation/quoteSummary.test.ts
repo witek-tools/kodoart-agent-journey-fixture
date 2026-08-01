@@ -8,9 +8,15 @@ test("renders a dependency-free quote summary", () => {
     renderQuoteSummary({
       subtotalCents: 10_000,
       discountBasisPoints: 500,
+      discountLabel: "5.00%",
       discountCents: 500,
       totalCents: 9_500,
     }),
-    ["Subtotal: $100.00", "Discount: -$5.00", "Total: $95.00"],
+    [
+      "Subtotal: $100.00",
+      "Discount: -$5.00",
+      "Discount rate: 5.00%",
+      "Total: $95.00",
+    ],
   );
 });
