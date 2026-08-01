@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-MAX_DISCOUNT_BASIS_POINTS = 2_000
+MAX_DISCOUNT_BASIS_POINTS = 3_500
 DEFAULT_LOYALTY_DISCOUNT_BASIS_POINTS = 500
 
 
@@ -26,7 +26,7 @@ def validate_discount_basis_points(discount_basis_points: int) -> None:
         or not isinstance(discount_basis_points, int)
         or not 0 <= discount_basis_points <= MAX_DISCOUNT_BASIS_POINTS
     ):
-        raise ValueError("discount_basis_points must be an integer from 0 through 2000")
+        raise ValueError("discount_basis_points must be an integer from 0 through 3500")
 
 
 def calculate_quote(

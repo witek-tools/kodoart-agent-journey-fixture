@@ -13,11 +13,11 @@ class PricingTests(unittest.TestCase):
         self.assertEqual(quote.total_cents, 9_500)
 
     def test_accepts_governed_discount_ceiling(self) -> None:
-        validate_discount_basis_points(2_000)
+        validate_discount_basis_points(3_500)
 
     def test_rejects_discount_above_governed_ceiling(self) -> None:
-        with self.assertRaisesRegex(ValueError, "0 through 2000"):
-            validate_discount_basis_points(2_001)
+        with self.assertRaisesRegex(ValueError, "0 through 3500"):
+            validate_discount_basis_points(3_501)
 
 
 if __name__ == "__main__":
