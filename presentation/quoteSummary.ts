@@ -16,3 +16,7 @@ export function renderQuoteSummary(quote: QuoteView): string[] {
     `Total: ${formatCents(quote.totalCents)}`,
   ];
 }
+
+export function renderCompactQuoteSummary(quote: QuoteView): string {
+  return `Total: ${formatCents(quote.totalCents)}`;
+}
